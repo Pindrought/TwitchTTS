@@ -50,8 +50,8 @@
                         <DataTemplate>
                             <StackPanel Orientation="Horizontal">
                                 <Button Content="Toggle Mute" Click="ToggleMute_Click"/>
-                                <Button Content="Prev Voice" Click="TogglePrevVoice_Click"/>
-                                <Button Content="Next Voice" Click="ToggleNextVoice_Click"/>
+                                <Button Content="Prev Voice" Click="TogglePrevVoice_Click" ToolTip="Hold shift = -10"/>
+                                <Button Content="Next Voice" Click="ToggleNextVoice_Click" ToolTip="Hold shift = +10"/>
                             </StackPanel>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>

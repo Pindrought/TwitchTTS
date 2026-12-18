@@ -30,7 +30,7 @@ namespace TwitchTTS
             config.Model.Kokoro.Lexicon = Path.Combine(modelDir, "lexicon-us-en.txt");
             config.Model.NumThreads = Math.Max(1, Environment.ProcessorCount / 2);
             config.Model.Provider = "cpu";
-            //config.Model.Debug = 1;
+            //config.Model.Debug = 1; //You can only see debug output when the project has a cmd prompt console. Change <OutputType>WinExe</OutputType> to <OutputType>Exe</OutputType> in TwitchTTS.csproj
 
             _tts = new OfflineTts(config);
 

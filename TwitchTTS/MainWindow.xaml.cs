@@ -66,34 +66,22 @@ namespace TwitchTTS
 
         private void OnMessage(string user, string message)
         {
-            messageId += 1;
-            User userInfo = _userManager.GetUserInfo(user);
-            if (userInfo.IsMuted)
-            {
-                return;
-            }
-
-            QueuedMessage queuedMessage = new()
-            {
-                MessageId = messageId,
-                Username = user,
-                Text = message,
-                VoiceId = userInfo.VoiceId,
-                IsPlaying = false
-            };
             Dispatcher.Invoke(() =>
             {
-                _queuedMessages.Add(queuedMessage);
-                UsersGrid.Items.Refresh();
-            }
-            );
-            //using var tts = new PiperTts(System.IO.Path.Combine(
-            //                            AppContext.BaseDirectory,
-            //                            "Models",
-            //                            "en_US-amy-low",
-            //                            "en_US-amy-low.onnx"));
+                messageId += 1;
+                User userInfo = _userManager.GetUserInfo(user);
+                if (userInfo.IsMuted) 
+                    return;
 
-            //await tts.SpeakAsync(message);
+                _queuedMessages.Add(new QueuedMessage
+                {
+                    MessageId = messageId,
+                    Username = user,
+                    Text = message,
+                    VoiceId = userInfo.VoiceId,
+                    IsPlaying = false
+                });
+            });
         }
 
         private async void Button_Click(object sender, RoutedEventArgs e)

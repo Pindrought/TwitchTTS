@@ -12,7 +12,7 @@ namespace TwitchTTS
         private static readonly JsonSerializerOptions _jsonOptions = new() { WriteIndented = true };
         private readonly string _filePath = Path.Combine(AppContext.BaseDirectory, "users.json");
 
-        public ObservableCollection<User> Users = [];
+        public ObservableCollection<User> Users { get; } = [];
 
         public UserManager()
         {
@@ -40,14 +40,12 @@ namespace TwitchTTS
 
         public void Load()
         {
-            if (!File.Exists(_filePath))
-            {
-                Users = [];
+            Users.Clear();
+            if (!File.Exists(_filePath)) 
                 return;
-            }
-
-            string json = File.ReadAllText(_filePath);
-            Users = JsonSerializer.Deserialize<ObservableCollection<User>>(json) ?? [];
+            var loaded = JsonSerializer.Deserialize<List<User>>(File.ReadAllText(_filePath)) ?? [];
+            foreach (var u in loaded) 
+                Users.Add(u);
         }
 
         public void Save()
